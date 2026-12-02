@@ -5,3 +5,4 @@ constructor(dato) {
 }
 }
 module.exports = Nodo;
+
