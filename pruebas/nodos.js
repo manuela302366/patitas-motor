@@ -36,17 +36,18 @@ const cabeza=nodo1;
 
 //5.Recorrer la cadena e imprimir cada atención
 console.log ("===historial médico de Lola(4 años)===")
-let actual=cabeza
-while (actual!== null) {
-const {fecha, motivo, veterinario, costo} = actual.dato;
+let actual=cabeza                                                      //crea un puntero auxiliar (actual) que empieza parado en el primer nodo.
+while (actual!== null) {                                              //Es un ciclo que significa: "mientras no hayamos llegado al vacío (null), sigue repitiendo".
+const {fecha, motivo, veterinario, costo} = actual.dato;              //Saca esas cuatro propiedades de adentro de actual.dato y las convierte en variables sueltas
   console.log(`${fecha} | ${motivo} | ${veterinario} | $${costo.toLocaleString("es-CO")}`);
  actual= actual.siguiente;
 }
 
 //ecorrer nuevamente para calcular el costo total
-let costoTotal = 0;
-actual = cabeza;
-while (actual !==null){
+console.log ("===costo total===")
+let costoTotal = 0;                    //Crea un acumulador que empieza en cero.
+actual = cabeza;                        //Como en el ciclo anterior actual terminó valiendo null, aquí lo devolvemos al inicio (cabeza) para recorrer la lista otra vez
+while (actual !==null){                     ///Recorre cada nodo, suma actual.dato.costo dentro de costoTotal (que es el acumulador) y luego avanza al siguiente nodo.  
   costoTotal += actual.dato.costo;
   actual= actual.siguiente;
 }
