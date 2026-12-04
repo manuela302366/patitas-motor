@@ -55,3 +55,38 @@ Al asignar `null` a `nodo1.siguiente`, se rompe la referencia hacia `nodo2`. Cua
    - `cola` sigue en `[B]`
    - `tamanio`: `2 -> 3`
    - Esquema: `cabeza -> [nuevo] -> [A] -> [B] <- cola`
+
+   ## MiniReto 3 — Casos de eliminación
+
+### 1. Eliminar la cabeza
+Antes:
+cabeza -> [A] -> [B] -> [C] -> null   (cola = C, tamanio = 3)
+
+Después de eliminar [A]:
+cabeza -> [B] -> [C] -> null   (cola = C, tamanio = 2)
+
+- `cabeza` pasa a `cabeza.siguiente` (`B`).
+- Si era el único nodo (`cabeza === cola`), `cabeza = null` y `cola = null`.
+- `tamanio` disminuye en 1.
+
+### 2. Eliminar un nodo intermedio
+Antes:
+cabeza -> [A] -> [B] -> [C] -> null   (cola = C, tamanio = 3)
+
+Después de eliminar [B]:
+cabeza -> [A] --------> [C] -> null   (cola = C, tamanio = 2)
+
+- `anterior.siguiente = actual.siguiente`.
+- `cabeza` y `cola` no cambian.
+- `tamanio` disminuye en 1.
+
+### 3. Eliminar la cola
+Antes:
+cabeza -> [A] -> [B] -> [C] -> null   (cola = C, tamanio = 3)
+
+Después de eliminar [C]:
+cabeza -> [A] -> [B] -> null          (cola = B, tamanio = 2)
+
+- `anterior.siguiente = null`.
+- `cola = anterior`.
+- `tamanio` disminuye en 1.
