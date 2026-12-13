@@ -130,6 +130,5 @@ eliminar(condicion) {
 
     return null;
   }
-
-
+}
 module.exports =ListaEnlazada;
