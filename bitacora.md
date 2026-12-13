@@ -125,3 +125,13 @@ Como no podemos retroceder desde `this.cola` hacia atrás, debemos recorrer la l
 ## ¿Por qué eliminar la cola en una lista simplemente enlazada requiere recorrerla?
 
 En una lista simplemente enlazada cada nodo solo guarda la referencia `siguiente` hacia adelante y no tiene enlace hacia atrás (`anterior`). Aunque exista una referencia directa a `this.cola`, al eliminar el último nodo hay que ubicar el **penúltimo nodo** para cambiar su `siguiente` a `null` y convertirlo en la nueva `cola`. Como no se puede retroceder desde `this.cola`, hay que recorrer desde `this.cabeza` hasta el nodo anterior al final, lo que toma tiempo $O(n)$.
+
+## Comparativa: ListaEnlazada vs. Arreglo
+
+| Operación | `ListaEnlazada` (cabeza + cola) | Arreglo (`Array`) |
+| :--- | :---: | :---: |
+| Agregar al final | $O(1)$ | $O(1)$ amortizado |
+| Agregar al inicio | $O(1)$ | $O(n)$ |
+| Acceder a la atención número $k$ | $O(n)$ | $O(1)$ |
+| Buscar | $O(n)$ | $O(n)$ |
+| Eliminar la primera | $O(1)$ | $O(n)$ |
