@@ -135,3 +135,33 @@ En una lista simplemente enlazada cada nodo solo guarda la referencia `siguiente
 | Acceder a la atención número $k$ | $O(n)$ | $O(1)$ |
 | Buscar | $O(n)$ | $O(n)$ |
 | Eliminar la primera | $O(1)$ | $O(n)$ |
+
+
+
+## MiniReto 5 — Sala de espera (`Cola` FIFO)
+
+### Diagrama tras encolar a Lola, Toby, Mía y desencolar una vez
+
+1. Después de encolar a Lola, Toby y Mía:
+   `frente -> [Lola] -> [Toby] -> [Mía] -> null` (`final` apunta a `[Mía]`)
+
+2. Después de desencolar una vez (sale Lola):
+   `frente -> [Toby] -> [Mía] -> null` (`final` sigue apuntando a `[Mía]`)
+
+
+### Complejidad y comparación: `Cola` (nodos) vs. Arreglo (`push` / `shift`)
+
+| Operación | `Cola` (frente + final) | Arreglo (`push` / `shift`) |
+| :--- | :---: | :---: |
+| Encolar (`encolar` / `push`) | $O(1)$ | $O(1)$ amortizado |
+| Desencolar (`desencolar` / `shift`) | $O(1)$ | $O(n)$ |
+| Ver frente (`verFrente` / `arr[0]`) | $O(1)$ | $O(1)$ |
+| Tamaño (`tamanio` / `arr.length`) | $O(1)$ | $O(1)$ |
+
+**Explicación de la diferencia:** En una cola enlazada con referencias a `frente` y `final`, sacar el primer elemento (`desencolar`) consiste simplemente en pasar `this.frente = this.frente.siguiente` y ajustar `this.final` a `null` si queda vacía, lo que toma tiempo constante $O(1)$. En cambio, en un arreglo, `shift()` elimina la posición `0` y desplaza todos los demás elementos una posición hacia la izquierda para reindexarlos, tomando $O(n)$ por cada operación y volviéndose $O(n^2)$ acumulado al desencolar $n$ elementos.
+
+Operación	                        Cola (nodos con frente y final)	  Arreglo (push / shift)
+Encolar (encolar / push)	         $O(1)$	                          $O(1)$ amortizado
+Desencolar (desencolar / shift)  	$O(1)$	                          $O(n)$
+Ver frente (verFrente / arr[0])	   $O(1)$	                          $O(1)$
+Tamaño (tamanio / arr.length)     	$O(1)$                             $O(1)$
