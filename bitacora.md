@@ -165,3 +165,41 @@ Encolar (encolar / push)	         $O(1)$	                          $O(1)$ amorti
 Desencolar (desencolar / shift)  	$O(1)$	                          $O(n)$
 Ver frente (verFrente / arr[0])	   $O(1)$	                          $O(1)$
 Tamaño (tamanio / arr.length)     	$O(1)$                             $O(1)$
+
+## MiniReto 6: Urgencias primero
+
+### 2. Cálculo manual del orden de atención y horas de inicio
+
+**Reglas:**
+- Un solo consultorio.
+- Cada atención dura **20 minutos**.
+- Las **urgencias** tienen prioridad sobre las consultas **generales**.
+- Dentro de cada tipo se respeta el orden de llegada (FIFO).
+- Solo se puede atender a una mascota que **ya haya llegado**.
+
+**Traza minuto a minuto:**
+
+- **8:00 (480):** Llega **Toby** (General). El consultorio está libre. Entra a las **8:00**, espera **0 min** y termina a las **8:20**.
+- **8:05 (485):** Llega **Max** (General). Toby sigue en consulta. Max entra a la cola `generales`.
+- **8:10 (490):** Llega **Luna** (Urgencia). Entra a la cola `urgencias`.
+- **8:20 (500):** Termina **Toby**. Llega **Simón** (General) y entra a `generales` (detrás de Max). Como hay urgencia esperando (`Luna`), entra **Luna** a las **8:20**, espera **10 min** (8:10 a 8:20) y termina a las **8:40**.
+- **8:25 (505):** Llega **Kira** (Urgencia). Entra a `urgencias`.
+- **8:40 (520):** Termina **Luna**. Llega **Nala** (General) y entra a `generales` (detrás de Simón). Como hay urgencia esperando (`Kira`), entra **Kira** a las **8:40**, espera **15 min** (8:25 a 8:40) y termina a las **9:00**.
+- **9:00 (540):** Termina **Kira** y el consultorio queda libre. En este mismo minuto llega **Rocky** (Urgencia) y entra a `urgencias`. Por prioridad, entra **Rocky** a las **9:00**, espera **0 min** y termina a las **9:20**.
+- **9:20 (560):** Termina **Rocky**. No hay más urgencias; entra el primero de `generales` (**Max**, llegó 8:05) a las **9:20**, espera **75 min** (8:05 a 9:20) y termina a las **9:40**.
+- **9:40 (580):** Termina **Max**. Entra **Simón** (General, llegó 8:20) a las **9:40**, espera **80 min** (8:20 a 9:40) y termina a las **10:00**.
+- **10:00 (600):** Termina **Simón**. Entra **Nala** (General, llegó 8:40) a las **10:00**, espera **80 min** (8:40 a 10:00) y termina a las **10:20**.
+
+**Resumen de la traza manual:**
+- **Orden de atención:** Toby → Luna → Kira → Rocky → Max → Simón → Nala
+- **Espera promedio Urgencias:** (10 + 15 + 0) / 3 = **8.33 min**
+- **Espera promedio Generales:** (0 + 75 + 80 + 80) / 4 = **58.75 min**
+
+
+ ### 6. Comparación con el cálculo manual (Síntoma, Hipótesis y Corrección)
+
+Al comparar la primera versión del cálculo manual con la ejecución real de `src/simulacion.js`, los resultados difirieron en el turno de las `9:00`:
+
+* **Síntoma:** En la traza manual inicial se atendió a **Max** a las `9:00` y a **Rocky** a las `9:20` (promedios: `15.00 min` urgencias y `53.75 min` generales), mientras que el programa atendió a **Rocky** a las `9:00` y a **Max** a las `9:20` (promedios: `8.33 min` urgencias y `58.75 min` generales).
+* **Hipótesis:** En el cálculo manual inicial no se consideró la llegada de **Rocky** (`9:00`) antes de decidir quién pasaba al consultorio cuando **Kira** terminaba a esa misma hora (`9:00`).
+* **Corrección:** En una simulación por eventos, cuando el reloj llega a las `9:00` (540 min), primero se libera el consultorio y se registran todas las llegadas con `llegadaMin <= 540` (ingresa **Rocky** a `urgencias`), y recién después se llama al siguiente respetando la prioridad. Por eso el programa es correcto y la traza manual quedó corregida con los valores reales: orden `Toby → Luna → Kira → Rocky → Max → Simón → Nala`, urgencias `8.33 min` y generales `58.75 min`.
