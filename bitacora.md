@@ -258,3 +258,9 @@ Al comparar la primera versión del cálculo manual con la ejecución real de `s
 
 ### Validación tras agregar "Oftalmología" en "Especializada"
 * Servicios totales: `10` (antes `9`).
+
+### MiniReto 10 — Error común: descuento en cada llamada recursiva
+- **Subtotal Cirugías:** $780.000 (Esterilización: $630.000 + Limpieza dental: $150.000).
+- **Cálculo correcto (descuento al final):** $780.000 × 0.9 = **$702.000**.
+- **Error al descontar en cada nivel/rama:** si cada subcategoría aplica × 0.9 y el nodo padre vuelve a aplicar × 0.9 al acumulado (`(630.000×0.9 + 150.000×0.9) × 0.9`), el resultado baja a **$631.800** (20 % de descuento efectivo en vez de 10 %).
+- **Motivo:** la recursión debe acumular valores base y delegar descuentos/reglas de cierre a la función principal.
