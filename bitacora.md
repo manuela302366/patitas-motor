@@ -224,4 +224,37 @@ Al comparar la primera versión del cálculo manual con la ejecución real de `s
 
 
 
-EstructuraPrincipioUso en PatitasOperaciones principales y complejidadCola (src/cola.js)FIFOColas de espera en Recepcion (urgencias y generales)encolar: $O(1)$, desencolar: $O(1)$, estaVacia: $O(1)$Pila (src/pila.js)LIFOHistorial de deshacer/rehacer en Editor (pilaDeshacer, pilaRehacer)apilar: $O(1)$, desapilar: $O(1)$, verTope: $O(1)$, estaVacia: $O(1)$ListaEnlazada (src/listaEnlazada.js)SecuencialHistorial clínico por mascota en RegistroClinicoinsertar/agregar: $O(1)$ o $O(n)$ según extremo, buscar/eliminar: $O(n)$, recorrer: $O(n)$
+
+
+
+| Estructura                         | Principio  | Uso en Patitas                                                      | Operaciones principales y complejidad                                                 |
+| :--------------------------------- | :--------- | :------------------------------------------------------------------ | :------------------------------------------------------------------------------------ |
+| `Cola` (`src/cola.js`)             | FIFO       | Colas de espera en `Recepcion` (`urgencias` y `generales`)          | `encolar`: O(1), `desencolar`: O(1), `estaVacia`: O(1)                                |
+| `Pila` (`src/pila.js`)             | LIFO       | Historial de deshacer/rehacer en `Editor` (`pilaDeshacer`, `pilaRehacer`) | `apilar`: O(1), `desapilar`: O(1), `verTope`: O(1), `estaVacia`: O(1)                 |
+| `ListaEnlazada` (`src/listaEnlazada.js`) | Secuencial | Historial clínico por mascota en `RegistroClinico`                  | `insertar`/`agregar`: O(1) o O(n) según extremo, `buscar`/`eliminar`: O(n), `recorrer`: O(n) |
+
+
+## MiniReto 9 — Catálogo de servicios anidado (Recursión)
+
+### Diseño de funciones recursivas
+* **`contarServicios(categoria)`**
+  * **Caso base:** `categoria.subcategorias` está vacía (`[]`) -> caso base implícito del `for...of`.
+  * **Reducción:** llamar recursivamente a `contarServicios(sub)` sobre cada subcategoría.
+  * **Combinación:** `categoria.servicios.length + suma de contarServicios(sub)`.
+* **`listarCatalogo(categoria, nivel = 0)`**
+  * **Caso base:** `categoria.subcategorias` está vacía -> imprime categoría y servicios con su sangría.
+  * **Reducción:** invocar `listarCatalogo(sub, nivel + 1)` para cada subcategoría.
+  * **Combinación:** imprimir encabezado con `"  ".repeat(nivel)`, servicios y subcategorías.
+* **`profundidad(categoria)`**
+  * **Caso base:** sin subcategorías -> profundidad `1`.
+  * **Reducción:** calcular `profundidad(sub)` para cada subcategoría.
+  * **Combinación:** `1 + Math.max(...profundidadesHijas)`.
+
+### Traza de pila de llamadas: `contarServicios("Cirugías")`
+1. `Cirugías` (0 propios) -> llama `Esterilización` y `Limpieza dental`
+2. `Esterilización` (2 propios, sin hijos) -> retorna `2`
+3. `Limpieza dental` (0 propios) -> llama `Con anestesia` -> retorna `1`
+4. `Cirugías` combina: `0 + 2 + 1 = 3`
+
+### Validación tras agregar "Oftalmología" en "Especializada"
+* Servicios totales: `10` (antes `9`).
