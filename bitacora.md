@@ -203,3 +203,21 @@ Al comparar la primera versión del cálculo manual con la ejecución real de `s
 * **Síntoma:** En la traza manual inicial se atendió a **Max** a las `9:00` y a **Rocky** a las `9:20` (promedios: `15.00 min` urgencias y `53.75 min` generales), mientras que el programa atendió a **Rocky** a las `9:00` y a **Max** a las `9:20` (promedios: `8.33 min` urgencias y `58.75 min` generales).
 * **Hipótesis:** En el cálculo manual inicial no se consideró la llegada de **Rocky** (`9:00`) antes de decidir quién pasaba al consultorio cuando **Kira** terminaba a esa misma hora (`9:00`).
 * **Corrección:** En una simulación por eventos, cuando el reloj llega a las `9:00` (540 min), primero se libera el consultorio y se registran todas las llegadas con `llegadaMin <= 540` (ingresa **Rocky** a `urgencias`), y recién después se llama al siguiente respetando la prioridad. Por eso el programa es correcto y la traza manual quedó corregida con los valores reales: orden `Toby → Luna → Kira → Rocky → Max → Simón → Nala`, urgencias `8.33 min` y generales `58.75 min`.
+
+
+## MiniReto 7 — Deshacer / Rehacer con Pila (`Patitas v0.1`)
+
+### Decisión de estructura de datos y complejidad
+* Se implementó la clase `Pila` basada en nodos enlazados (`Nodo`) manteniendo referencia directa al tope (`this.tope`) y al tamaño (`this.cantidad`).
+* Las operaciones `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` operan en tiempo **$O(1)$** (y espacio $O(n)$ respecto al número de acciones almacenadas), ya que siempre insertan y extraen desde el tope sin recorrer ni desplazar elementos.
+* `Editor` coordina `pilaDeshacer` y `pilaRehacer` sobre `RegistroClinico`: al ejecutar una nueva acción (`agregar` o `eliminar`), se registra en `pilaDeshacer` y se limpia `pilaRehacer` (`new Pila()`), evitando estados inconsistentes de rehacer tras ramificar el historial.
+
+### Traza de validación (8 pasos — `pruebas/pruebasMiniReto7.js`)
+1. `agregar A` -> Historial: `[A]` | deshacer: `1` | rehacer: `0`
+2. `agregar B` -> Historial: `[A, B]` | deshacer: `2` | rehacer: `0`
+3. `eliminar A` -> Historial: `[B]` | deshacer: `3` | rehacer: `0`
+4. `deshacer` -> Historial: `[B, A]` | deshacer: `2` | rehacer: `1`
+5. `deshacer` -> Historial: `[A]` | deshacer: `1` | rehacer: `2`
+6. `rehacer` -> Historial: `[A, B]` | deshacer: `2` | rehacer: `1`
+7. `agregar C` -> Historial: `[A, B, C]` | deshacer: `3` | rehacer: `0`
+8. `rehacer` -> Historial: `[A, B, C]` | deshacer: `3` | rehacer: `0` (sin cambios al estar `pilaRehacer` vacía)[cite: 12]

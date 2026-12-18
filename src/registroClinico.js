@@ -22,9 +22,28 @@ class RegistroClinico {
   obtenerTodasLasMascotas() {
     return Array.from(this.historiales.keys());
   }
+
+  eliminarAtencion(mascota, condicion) {
+    const historial = this.historiales.get(mascota);
+    if (!historial) {
+      return null;
+    }
+
+    const predicado =
+      typeof condicion === "function"
+        ? condicion
+        : (item) =>
+            item === condicion ||
+            (typeof item === "object" &&
+              item !== null &&
+              typeof condicion === "object" &&
+              condicion !== null &&
+              item.id !== undefined &&
+              item.id === condicion.id) ||
+            JSON.stringify(item) === JSON.stringify(condicion);
+
+    return historial.eliminar(predicado);
+  }
 }
 
 module.exports = RegistroClinico;
-
-
-
