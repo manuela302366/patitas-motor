@@ -16,3 +16,19 @@ Desde la carpeta raíz del proyecto en la terminal:
 
 ```bash
 node src/reporte.js
+
+
+# Patitas Motor (v0.2)
+
+Motor de recepción y registro clínico veterinario que integra colas de prioridad, pilas para deshacer/rehacer y listas enlazadas para historiales.
+
+## Novedades en v0.2
+- Integración de `Recepcion`, `RegistroClinico` y `Editor` en `src/simulacion.js`.
+- Registro automático de cada atención terminada en el historial de la mascota mediante `editor.agregar(...)`.
+- Simulación y corrección de errores de recepción usando `editor.deshacer()`.
+- Validación segura al intentar llamar al siguiente paciente con la sala vacía.
+- Reporte final con orden de atención, horas, esperas promedio e historial clínico actualizado.
+
+## Cómo ejecutar la simulación
+```bash
+node src/simulacion.js

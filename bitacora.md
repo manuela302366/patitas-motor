@@ -221,3 +221,7 @@ Al comparar la primera versión del cálculo manual con la ejecución real de `s
 6. `rehacer` -> Historial: `[A, B]` | deshacer: `2` | rehacer: `1`
 7. `agregar C` -> Historial: `[A, B, C]` | deshacer: `3` | rehacer: `0`
 8. `rehacer` -> Historial: `[A, B, C]` | deshacer: `3` | rehacer: `0` (sin cambios al estar `pilaRehacer` vacía)[cite: 12]
+
+
+
+EstructuraPrincipioUso en PatitasOperaciones principales y complejidadCola (src/cola.js)FIFOColas de espera en Recepcion (urgencias y generales)encolar: $O(1)$, desencolar: $O(1)$, estaVacia: $O(1)$Pila (src/pila.js)LIFOHistorial de deshacer/rehacer en Editor (pilaDeshacer, pilaRehacer)apilar: $O(1)$, desapilar: $O(1)$, verTope: $O(1)$, estaVacia: $O(1)$ListaEnlazada (src/listaEnlazada.js)SecuencialHistorial clínico por mascota en RegistroClinicoinsertar/agregar: $O(1)$ o $O(n)$ según extremo, buscar/eliminar: $O(n)$, recorrer: $O(n)$
