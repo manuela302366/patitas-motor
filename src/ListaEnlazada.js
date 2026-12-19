@@ -1,71 +1,100 @@
-const Nodo = require ("./Nodo");
+const Nodo = require("./Nodo");
 
-class ListaEnlazada {   //declarar la clase
- constructor (){
- this.cabeza = null;
- this.cola = null;
- this.tamanio = 0;
- }
-
-
-
-agregarAlFinal(dato){
-const nuevo = new Nodo (dato);
-
-if(this.cabeza === null){
-this.cabeza= nuevo;
-this.cola = nuevo;
-}else{
-  this.cola.siguiente=nuevo;
-  this.cola=nuevo;
-}
-this.tamanio++;
+function _tamanoRecursivo(nodo) {
+  if (nodo === null) {
+    return 0;
+  }
+  return 1 + _tamanoRecursivo(nodo.siguiente);
 }
 
-
-agregarAlInicio(dato){
-const nuevo = new Nodo (dato);
-
-if(this.cabeza === null){
-this.cabeza= nuevo;
-this.cola = nuevo;
-}else{
-nuevo.siguiente=this.cabeza;
-this.cabeza=nuevo;
-}
-this.tamanio++;
-} 
-
-
-recorrer(callback){
-let actual = this.cabeza;
-while (actual !== null) {
-  callback(actual.dato);
-  actual = actual.siguiente;
-}
+function _costoTotalRecursivo(nodo) {
+  if (nodo === null) {
+    return 0;
+  }
+  const dato = nodo.dato;
+  const costo =
+    dato && typeof dato === "object"
+      ? (dato.costo ?? dato.precio ?? 0)
+      : 0;
+  return costo + _costoTotalRecursivo(nodo.siguiente);
 }
 
-aArreglo(){
-const elementos = [];
-this.recorrer((dato) => {
-  elementos.push(dato);
-});
-return elementos;
+function _buscarRecursivo(nodo, condicion) {
+  if (nodo === null) {
+    return null;
+  }
+  if (condicion(nodo.dato)) {
+    return nodo.dato;
+  }
+  return _buscarRecursivo(nodo.siguiente, condicion);
 }
 
-
-
-estaVacia(){
-return this.tamanio === 0;
-} 
-
-obtenerTamanio(){
-return this.tamanio;
+function _imprimirAlReves(nodo) {
+  if (nodo === null) {
+    return;
+  }
+  _imprimirAlReves(nodo.siguiente);
+  console.log(nodo.dato);
 }
 
+class ListaEnlazada {
+  constructor() {
+    this.cabeza = null;
+    this.cola = null;
+    this.tamanio = 0;
+  }
 
+  agregarAlFinal(dato) {
+    const nuevo = new Nodo(dato);
 
-buscar(condicion) {
+    if (this.cabeza === null) {
+      this.cabeza = nuevo;
+      this.cola = nuevo;
+    } else {
+      this.cola.siguiente = nuevo;
+      this.cola = nuevo;
+    }
+    this.tamanio++;
+  }
+
+  agregarAlInicio(dato) {
+    const nuevo = new Nodo(dato);
+
+    if (this.cabeza === null) {
+      this.cabeza = nuevo;
+      this.cola = nuevo;
+    } else {
+      nuevo.siguiente = this.cabeza;
+      this.cabeza = nuevo;
+    }
+    this.tamanio++;
+  }
+
+  recorrer(callback) {
+    let actual = this.cabeza;
+    while (actual !== null) {
+      callback(actual.dato);
+      actual = actual.siguiente;
+    }
+  }
+
+  aArreglo() {
+    const elementos = [];
+    this.recorrer((dato) => {
+      elementos.push(dato);
+    });
+    return elementos;
+  }
+
+  estaVacia() {
+    return this.tamanio === 0;
+  }
+
+  obtenerTamanio() {
+    return this.tamanio;
+  }
+
+  buscar(condicion) {
     let actual = this.cabeza;
 
     while (actual !== null) {
@@ -97,10 +126,10 @@ buscar(condicion) {
       actual = actual.siguiente;
     }
 
-return false;
+    return false;
   }
 
-eliminar(condicion) {
+  eliminar(condicion) {
     let anterior = null;
     let actual = this.cabeza;
 
@@ -130,5 +159,22 @@ eliminar(condicion) {
 
     return null;
   }
+
+  tamanoRecursivo() {
+    return _tamanoRecursivo(this.cabeza);
+  }
+
+  costoTotalRecursivo() {
+    return _costoTotalRecursivo(this.cabeza);
+  }
+
+  buscarRecursivo(condicion) {
+    return _buscarRecursivo(this.cabeza, condicion);
+  }
+
+  imprimirAlReves() {
+    _imprimirAlReves(this.cabeza);
+  }
 }
-module.exports =ListaEnlazada;
+
+module.exports = ListaEnlazada;
