@@ -32,3 +32,19 @@ Motor de recepción y registro clínico veterinario que integra colas de priorid
 ## Cómo ejecutar la simulación
 ```bash
 node src/simulacion.js
+
+
+# Patitas Motor (v1.0)
+
+Motor clínico veterinario en Node.js construido con estructuras de datos propias (sin usar arreglos como estructura principal de historiales, colas o pilas).
+
+## Estructura del proyecto
+- `src/estructuras/`: `Nodo.js`, `ListaEnlazada.js`, `cola.js`, `pila.js`
+- `src/dominio/`: `catalogo.js`, `catalogoRecursivo.js`, `Recepcion.js`, `RegistroClinico.js`, `Editor.js`, `reporte.js`, `simulacion.js`
+- `pruebas/`: suite unificada `todo.js` y pruebas de retos anteriores
+- `demo.js`: demostración integrada de las 5 funcionalidades principales
+
+## Ejecución
+```powershell
+node demo.js
+node pruebas/todo.js

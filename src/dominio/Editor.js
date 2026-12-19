@@ -1,4 +1,4 @@
-﻿const Pila = require("./pila");
+﻿const Pila = require("../estructuras/pila");
 const RegistroClinico = require("./RegistroClinico");
 
 class Editor {
